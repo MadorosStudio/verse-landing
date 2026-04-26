@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 45% 92%;        /* #F5EDE0 warm sand */
+    --foreground: 25 25% 19%;        /* #3D2F24 deep brown */
+    --secondary-text: 26 22% 30%;    /* #5C4A3A */
+    --tertiary-text: 32 18% 46%;     /* #8B7860 */
+    --border: 32 20% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 240px 240px;
+  }
+  ::selection {
+    background: hsl(25 25% 19% / 0.15);
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'EB Garamond', Georgia, serif; }
+  .font-meta { font-family: 'Inter', system-ui, sans-serif; }
+  .meta-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: hsl(var(--tertiary-text));
+  }
+  .rule {
+    height: 1px;
+    background: hsl(var(--tertiary-text) / 0.45);
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  [data-reveal].reveal-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .card-tile {
+    opacity: 0;
+    transform:
+      translate3d(var(--enter-x, 0px), var(--enter-y, 56px), 0)
+      rotate(0deg);
+    transition:
+      transform 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+  .card-tile.reveal-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(var(--card-rotate, 0deg));
+  }
+
+  @media (min-width: 768px) {
+    .card-tile {
+      position: absolute;
+      top: var(--md-top);
+      left: var(--md-left);
+      width: var(--md-width);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal].reveal-in,
+    .card-tile,
+    .card-tile.reveal-in {
+      opacity: 1;
+      transition: none;
+    }
+    [data-reveal],
+    [data-reveal].reveal-in {
+      transform: none;
+    }
+    .card-tile,
+    .card-tile.reveal-in {
+      transform: rotate(var(--card-rotate, 0deg));
+    }
+  }
+}
