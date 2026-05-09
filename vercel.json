@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/verse", "destination": "/index.html" },
+    { "source": "/verse/(.*)", "destination": "/index.html" }
+  ]
+}
