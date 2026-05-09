@@ -90,20 +90,16 @@ const faqs = [
     a: "Starting with the Psalms — three thousand years of poetry that name nearly every human emotion. More books will follow.",
   },
   {
-    q: "Is this powered by AI?",
-    a: "Yes. Verse pairs your sentence with a verse from the corpus. The verses themselves are unchanged. The technology's job is finding, not interpreting.",
-  },
-  {
     q: "When does it launch?",
-    a: "Beta in July 2026. Pre-order grants lifetime access — including all future books and features.",
+    a: "Beta in July 2026.",
   },
   {
-    q: "Can I get a refund?",
-    a: "Yes. Refund anytime, through 30 days after beta launch.",
+    q: "What happens to what I write?",
+    a: "Your words are used to find a verse, then discarded. We don't store or share what you type.",
   },
   {
-    q: "Why is it $7 for lifetime?",
-    a: "Lifetime access is for the first readers — those who pre-order before beta. After launch, Verse moves to monthly. Lifetime stays lifetime for everyone who joined before.",
+    q: "Will it cost money?",
+    a: "Beta is free for waitlist members. Verse will be a paid product after launch — we'll share pricing details before anything changes.",
   },
 ];
 
@@ -167,7 +163,7 @@ const Index = () => {
                 className="inline-flex items-center justify-center border border-ink px-7 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300 cursor-pointer"
                 style={{ borderRadius: 2 }}
               >
-                Get lifetime access — $7
+                Join the waitlist
               </button>
             </div>
           </div>
@@ -328,39 +324,35 @@ const Index = () => {
         </div>
       </section>
 
-      {/* PRE-ORDER */}
+      {/* WAITLIST */}
       <section className="border-b border-ink-tertiary/40">
         <div className="max-w-[1240px] mx-auto px-6 md:px-12 py-20 md:py-32 grid md:grid-cols-12 gap-10">
           <div className="md:col-span-3">
-            <div data-reveal className="meta-label">Pre-order</div>
+            <div data-reveal className="meta-label">Waitlist</div>
           </div>
           <div className="md:col-span-7">
             <p
               data-reveal
               className="text-3xl md:text-5xl leading-[1.15] tracking-tight"
             >
-              Lifetime access for <span className="italic">$7.</span>
+              Be the first to know when Verse is ready.
             </p>
             <p
               data-reveal
               className="mt-8 text-xl leading-relaxed text-ink-secondary max-w-[44ch]"
               style={{ transitionDelay: "100ms" }}
             >
-              Pay once. Use forever. Includes all future books and features. Refund anytime, through 30 days after beta launch.
+              No payment needed. Join the waitlist and we'll let you know when beta launches.
             </p>
 
             <dl
               data-reveal
-              className="mt-12 md:mt-16 grid sm:grid-cols-2 gap-8 md:gap-6 max-w-[640px]"
+              className="mt-12 md:mt-16 gap-8 md:gap-6 max-w-[640px]"
               style={{ transitionDelay: "200ms" }}
             >
               <div>
                 <dt className="meta-label mb-2">Beta</dt>
                 <dd className="text-xl">July 2026</dd>
-              </div>
-              <div>
-                <dt className="meta-label mb-2">Refund until</dt>
-                <dd className="text-xl">30 days after launch</dd>
               </div>
             </dl>
 
@@ -372,7 +364,7 @@ const Index = () => {
               className="mt-12 md:mt-16 inline-flex items-center justify-center border border-ink px-8 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300 cursor-pointer"
               style={{ borderRadius: 2, transitionDelay: "300ms" }}
             >
-              Get lifetime access — $7
+              Join the waitlist
             </button>
           </div>
         </div>
