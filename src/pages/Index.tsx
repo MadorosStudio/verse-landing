@@ -6,7 +6,7 @@ import card4 from "@/assets/verse-04-psalm13.webp";
 import card5 from "@/assets/verse-05-psalm30.webp";
 import { useScrollMotion } from "@/hooks/useScrollMotion";
 
-const STRIPE_URL = "https://buy.stripe.com/REPLACE_ME";
+const TALLY_ID = "EkvQEr";
 
 type CardTile = {
   src: string;
@@ -160,13 +160,15 @@ const Index = () => {
               className="mt-12 md:mt-16 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8"
               style={{ transitionDelay: "480ms" }}
             >
-              <a
-                href={STRIPE_URL}
-                className="inline-flex items-center justify-center border border-ink px-7 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300"
+              <button
+                data-tally-open={TALLY_ID}
+                data-tally-layout="modal"
+                data-tally-width="480"
+                className="inline-flex items-center justify-center border border-ink px-7 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300 cursor-pointer"
                 style={{ borderRadius: 2 }}
               >
                 Get lifetime access — $7
-              </a>
+              </button>
             </div>
           </div>
           <div className="md:col-span-2 hidden md:flex flex-col items-end justify-end">
@@ -362,14 +364,16 @@ const Index = () => {
               </div>
             </dl>
 
-            <a
+            <button
               data-reveal
-              href={STRIPE_URL}
-              className="mt-12 md:mt-16 inline-flex items-center justify-center border border-ink px-8 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300"
+              data-tally-open={TALLY_ID}
+              data-tally-layout="modal"
+              data-tally-width="480"
+              className="mt-12 md:mt-16 inline-flex items-center justify-center border border-ink px-8 py-4 text-lg leading-none text-ink hover:bg-ink hover:text-background transition-colors duration-300 cursor-pointer"
               style={{ borderRadius: 2, transitionDelay: "300ms" }}
             >
               Get lifetime access — $7
-            </a>
+            </button>
           </div>
         </div>
       </section>
